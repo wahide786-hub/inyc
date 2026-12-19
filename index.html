@@ -56,6 +56,158 @@ footer{background:#082f25;color:#d6e9df;padding:34px 0 20px}.foot{display:grid;g
 
 @media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery img{height:210px}}
 @media(max-width:560px){.gallery{grid-template-columns:1fr;gap:14px}.gallery a{padding:8px}.gallery img{height:auto;max-height:280px;aspect-ratio:16/9}.gallery .caption{font-size:14px}}
+
+/* ===== INYC professional visual refresh (visual styling only) ===== */
+:root{
+ --green:#08734d;--green2:#064b37;--blue:#0878ad;--ink:#17352b;
+ --muted:#61746c;--cream:#f5faf7;--line:#dcebe2;--gold:#f4c44e;
+ --surface:#ffffff;--shadow:0 14px 38px rgba(9,65,43,.09);
+}
+html{scroll-padding-top:104px}
+body{
+ background:linear-gradient(180deg,#f7fbf8 0,#fff 360px,#f8fbf9 100%);
+ color:var(--ink);letter-spacing:.005em
+}
+.topbar{
+ background:linear-gradient(90deg,#063d2d,#08734d 55%,#07583d);
+ padding:8px 0;font-weight:650;letter-spacing:.02em
+}
+header{
+ background:rgba(255,255,255,.94);
+ box-shadow:0 7px 26px rgba(7,65,43,.07);
+ border-bottom:1px solid rgba(8,115,77,.12)
+}
+.nav{min-height:82px}
+.brand{gap:13px}
+.brand img{width:58px;height:62px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.08))}
+.brand strong{font-size:clamp(16px,2vw,21px);letter-spacing:-.02em}
+.brand small{letter-spacing:.08em;font-weight:750}
+nav{gap:7px;font-size:14px}
+nav a,.mobile-nav a{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;
+ padding:11px 14px;border-radius:30px;color:#315348;
+ transition:background .22s,color .22s,transform .22s,box-shadow .22s;
+}
+nav a:hover,.mobile-nav a:hover{
+ background:#e8f5ed;color:#07583d;transform:translateY(-1px)
+}
+nav a.is-active,.mobile-nav a.is-active{
+ color:#fff;background:linear-gradient(135deg,#087c55,#07583d);
+ box-shadow:0 7px 18px rgba(8,115,77,.23);
+}
+nav a.is-active:after{display:none}
+.nav-actions{gap:10px}
+.lang{
+ border-color:#cfe3d7;background:#f3faf6;padding:9px 15px;
+ transition:.2s
+}
+.lang:hover{background:#e2f3e9;border-color:#9bcbb0}
+.menu{box-shadow:0 7px 18px rgba(8,115,77,.2)}
+.btn{transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(8,115,77,.2);filter:saturate(1.08)}
+.btn.alt:hover{background:#eff8f2}
+.hero{
+ position:relative;
+ background:
+ radial-gradient(circle at 88% 15%,rgba(185,231,202,.72) 0,transparent 29%),
+ radial-gradient(circle at 4% 90%,rgba(208,232,245,.48) 0,transparent 30%),
+ linear-gradient(135deg,#f5fbf7 0,#eaf6ef 54%,#f5fbf8 100%);
+ padding:58px 0 48px
+}
+.hero:before{
+ content:"";position:absolute;width:290px;height:290px;border:1px solid rgba(8,115,77,.09);
+ border-radius:50%;right:-125px;bottom:-165px;pointer-events:none
+}
+.hero h1{letter-spacing:-.035em}
+.hero-visual{
+ border-radius:30px;padding:10px;background:linear-gradient(145deg,#fff,#e6f3eb);
+ box-shadow:0 22px 55px rgba(18,61,48,.14);border:1px solid #d5e8dc
+}
+.hero-visual img{border-radius:22px}
+.floating{border-radius:16px;box-shadow:0 14px 32px rgba(23,59,42,.16)}
+.stat{border-radius:16px;box-shadow:0 6px 18px rgba(18,61,48,.045)}
+.stat b{letter-spacing:-.02em}
+section{position:relative}
+.section-head{margin-bottom:36px}
+.section-head h2{letter-spacing:-.025em}
+.section-head .kicker{display:inline-block;padding:6px 12px;border-radius:30px;background:#e8f5ed;letter-spacing:.09em}
+.about-logo,.contact-card,.extra-catalogue{
+ box-shadow:var(--shadow);border-color:#e0ece5
+}
+.about-logo{background:linear-gradient(145deg,#f0f8f3,#fff);border-radius:26px}
+.about-copy h3{letter-spacing:-.02em}
+.tick{border:1px solid #e2eee7;transition:transform .2s,background .2s}
+.tick:hover{transform:translateY(-2px);background:#eaf7ef}
+.highlight{
+ background:linear-gradient(180deg,#f0f8f3 0,#f8fbf9 100%);
+ border-top:1px solid #e8f1eb;border-bottom:1px solid #e8f1eb
+}
+.featured-course,.course,.catalogue-item,.feature{
+ box-shadow:0 8px 24px rgba(18,61,48,.055);
+ transition:transform .22s,box-shadow .22s,border-color .22s
+}
+.featured-course:hover,.course:hover,.catalogue-item:hover,.feature:hover{
+ transform:translateY(-4px);box-shadow:0 17px 38px rgba(18,61,48,.11);
+ border-color:#b8d9c5
+}
+.featured-course{border-radius:23px}
+.featured-course:before{height:6px}
+.course-code{letter-spacing:.07em}
+.price-now{letter-spacing:-.035em}
+.catalogue-item{border-radius:17px}
+.catalogue-item h3{line-height:1.5}
+.catalogue-tools input{box-shadow:0 5px 18px rgba(18,61,48,.045)}
+.gallery{gap:22px}
+.gallery a{
+ border-radius:20px;padding:10px;background:#fff;
+ border:1px solid #dcebe2;box-shadow:0 10px 28px rgba(18,61,48,.09)
+}
+.gallery a:hover{transform:translateY(-6px) scale(1.008);box-shadow:0 20px 40px rgba(18,61,48,.15)}
+.gallery img{border-radius:13px;background:#edf5f0}
+.gallery .caption{font-size:14px;padding:2px 7px 5px;line-height:1.5}
+.admission{
+ position:relative;overflow:hidden;
+ background:linear-gradient(115deg,#064b37 0,#087c55 58%,#0b8c61 100%);
+ box-shadow:0 18px 42px rgba(7,82,57,.18);border:1px solid rgba(255,255,255,.15)
+}
+.admission:after{
+ content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(255,255,255,.14);
+ border-radius:50%;right:12%;top:-170px;pointer-events:none
+}
+.admission>div,.admission>a{position:relative;z-index:1}
+.contact-card{border-radius:22px;background:linear-gradient(145deg,#fff,#f8fcf9)}
+.contact-row{line-height:1.65}
+.map{border:1px solid #dcebe2;border-radius:22px;box-shadow:var(--shadow)}
+footer{background:linear-gradient(120deg,#062f24,#084b37 70%,#063b2c)}
+.foot a{transition:color .2s}
+.foot a:hover{color:#fff;text-decoration:underline}
+.float-wa{box-shadow:0 10px 28px rgba(0,0,0,.22);transition:transform .2s}
+.float-wa:hover{transform:translateY(-3px)}
+.mobile-nav{
+ border-top:1px solid #e5efe9;
+ box-shadow:0 15px 24px rgba(8,65,43,.07)
+}
+.mobile-nav a{display:flex;justify-content:flex-start;border-top:0;border-radius:12px;margin:2px 0}
+.mobile-nav a.is-active{padding-left:16px}
+@media(max-width:850px){
+ .nav{min-height:76px}
+ .mobile-nav.open{padding:9px 4% 16px}
+ .gallery{gap:14px}
+}
+@media(max-width:520px){
+ .hero{padding:34px 0 34px}
+ .hero-visual{border-radius:23px}
+ .gallery{gap:10px}
+ .gallery a{border-radius:15px;padding:7px}
+ .gallery .caption{font-size:12px}
+ .section-head{margin-bottom:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{transition:none!important;animation:none!important}
+}
+/* ===== End visual refresh ===== */
+
 </style>
 </head>
 <body>
@@ -73,7 +225,7 @@ footer{background:#082f25;color:#d6e9df;padding:34px 0 20px}.foot{display:grid;g
 <div class="hero-buttons"><a class="btn" href="https://wa.me/919831987856" target="_blank" rel="noopener">WhatsApp Enquiry ↗</a><a class="btn alt" href="#courses">কোর্স দেখুন ↓</a></div>
 <div class="stats"><div class="stat"><b>INYC</b><span>প্রতিষ্ঠানের পরিচয়</span></div><div class="stat"><b>Practical</b><span>হাতে-কলমে শিক্ষা</span></div><div class="stat"><b>Student First</b><span>শিক্ষার্থী-কেন্দ্রিক</span></div></div>
 </div><div class="hero-visual"><img src="assets/classroom-1.webp" alt="Modern Computer Centre classroom"><div class="floating">আপনার দক্ষতা, আপনার ভবিষ্যৎ ✨</div></div></div></section>
-<section id="about"><div class="wrap about-grid"><div class="about-logo"><img src="assets/inyc-logo.webp" alt="Indian National Youth Computer emblem"><h3>INDIAN NATIONAL YOUTH COMPUTER</h3><small>ভারতীয় জাতীয় যুব কম্পিউটার</small></div><div class="about-copy"><div class="kicker">ABOUT INYC</div><h3>শেখার আলোয় দক্ষতার বিকাশ, দক্ষতার হাত ধরে উজ্জ্বল ভবিষ্যৎ</h3><p><b>Indian National Youth Computer (INYC)</b>-এর মূল লক্ষ্য হলো শিক্ষার্থী ও আগ্রহী ব্যক্তিদের আধুনিক কম্পিউটার শিক্ষা, তথ্যপ্রযুক্তি এবং ব্যবহারিক প্রযুক্তিগত দক্ষতায় শিক্ষিত করে তোলা। প্রযুক্তিনির্ভর বর্তমান যুগে প্রত্যেককে দক্ষ, আত্মবিশ্বাসী ও কর্মমুখী করে গড়ে তুলতে INYC নিরন্তর শিক্ষার প্রসারে কাজ করে চলেছে।</p><p>INYC-এর অধিভুক্ত Study Centre: Modern Computer Centre, Near Dhapdhapi Rail Ticket Counter, Vill- Chandakhali, P.O- Kumarhat, P.S- Baruipur, South 24 Parganas, Pin- 743387 -তে শিক্ষার্থীদের জন্য রয়েছে যত্নসহকারে পরিচালিত কম্পিউটার প্রশিক্ষণ, হাতে-কলমে শেখার সুযোগ এবং দক্ষতা উন্নয়নের উপযুক্ত পরিবেশ।</p><p>আমাদের উদ্দেশ্য শুধু কম্পিউটার শেখানো নয়, বরং প্রতিটি শিক্ষার্থীকে বাস্তব জীবনে প্রযুক্তির সঠিক ব্যবহার শেখানো এবং ভবিষ্যতে উচ্চশিক্ষা ও কর্মজীবনের জন্য প্রস্তুত করে তোলা।</p><div class="ticks"><div class="tick">Basic to Advanced Computer</div><div class="tick">Practical Lab Training</div><div class="tick">Office Applications</div><div class="tick">Career-oriented Skills</div></div></div></div></section>
+<section id="about"><div class="wrap about-grid"><div class="about-logo"><img src="assets/inyc-logo.webp" alt="Indian National Youth Computer emblem"><h3>INDIAN NATIONAL YOUTH COMPUTER</h3><small>ভারতীয় জাতীয় যুব কম্পিউটার</small></div><div class="about-copy"><div class="kicker">ABOUT INYC</div><h3>শেখার মাধ্যমে দক্ষতা, দক্ষতার মাধ্যমে সম্ভাবনা</h3><p>ভারতীয় জাতীয় যুব কম্পিউটার (INYC)-এর লক্ষ্য হলো শিক্ষার্থী ও আগ্রহী ব্যক্তিদের কম্পিউটার শিক্ষা এবং ব্যবহারিক প্রযুক্তিগত দক্ষতা অর্জনে সহায়তা করা। Modern Computer Centre, Dhapdhapi Rail Gate, Chandakhali-তে শিক্ষার্থীদের জন্য প্রশিক্ষণের পরিবেশ রয়েছে।</p><p>আমাদের ক্লাস, কোর্সের সময়কাল, ফি এবং ভর্তি সংক্রান্ত সর্বশেষ তথ্য জানতে সরাসরি যোগাযোগ করুন।</p><div class="ticks"><div class="tick">Basic to Advanced Computer</div><div class="tick">Practical Lab Training</div><div class="tick">Office Applications</div><div class="tick">Career-oriented Skills</div></div></div></div></section>
 <section class="highlight" id="courses"><div class="wrap">
 <div class="section-head"><div class="kicker">POPULAR COURSES • ADMISSION OPEN</div><h2>জনপ্রিয় কম্পিউটার কোর্স</h2><p>Modern Computer Centre-এ CIT, DIT এবং স্কুল সিলেবাস ভিত্তিক কম্পিউটার কোর্সে ভর্তি চলছে। নিচে কোর্সের মেয়াদ, ফি, ক্লাসের দিন ও বিস্তারিত সিলেবাস দেখুন।</p></div>
 <div class="featured-course-grid">
@@ -118,12 +270,12 @@ footer{background:#082f25;color:#d6e9df;padding:34px 0 20px}.foot{display:grid;g
 <a href="assets/classroom-18.webp" target="_blank" rel="noopener"><img src="assets/classroom-18.webp" alt="কম্পিউটার ক্লাসে ব্যবহারিক অনুশীলন" loading="lazy" decoding="async"><span class="caption">কম্পিউটার ক্লাসে ব্যবহারিক অনুশীলন</span></a>
 </div></div></section>
 <section><div class="wrap"><div class="admission"><div><h2>আজই আপনার শেখার যাত্রা শুরু করুন</h2><p>নতুন ভর্তি, কোর্সের বিস্তারিত ও ব্যাচের সময় জানতে যোগাযোগ করুন।</p></div><a class="btn" href="https://forms.gle/2ARyGGQTGF9hC7Az9" target="_blank" rel="noopener">Online Admission ↗</a></div></div></section>
-<section id="contact"><div class="wrap"><div class="section-head"><div class="kicker">GET IN TOUCH</div><h2>যোগাযোগ করুন</h2><p>কোর্স বা ভর্তি সংক্রান্ত যেকোনো তথ্যের জন্য আমাদের সঙ্গে যোগাযোগ করুন।</p></div><div class="contact-grid"><div class="contact-card"><h3>Indian National Youth Computer</h3>
-<div class="contact-row"><span>📍</span><div><b>ঠিকানা</b> Study centre: Modern Computer Centre, Near Dhapdhapi Railway Ticket Counter, Chandakhali, Kumarhat, Baruipur, South 24 Parganas, West Bengal, India.Pin- 743387</div></div>
+<section id="contact"><div class="wrap"><div class="section-head"><div class="kicker">GET IN TOUCH</div><h2>যোগাযোগ করুন</h2><p>কোর্স বা ভর্তি সংক্রান্ত যেকোনো তথ্যের জন্য আমাদের সঙ্গে যোগাযোগ করুন।</p></div><div class="contact-grid"><div class="contact-card"><h3>Modern Computer Centre</h3>
+<div class="contact-row"><span>📍</span><div><b>ঠিকানা</b> Dhapdhapi Rail Gate, Near Dhapdhapi Railway Ticket Counter, Chandakhali, Baruipur, South 24 Parganas, West Bengal, India.</div></div>
 <div class="contact-row"><span>☎</span><div><b>ফোন / WhatsApp</b><a href="tel:+919831987856">9831987856</a></div></div>
 <div class="contact-row"><span>🕒</span><div><b>প্রশিক্ষণ কেন্দ্রের সময়</b>প্রতিদিন সকাল ৭টা – রাত ৮টা (ছুটির দিনের পরিবর্তন হতে পারে)।</div></div>
 <div class="hero-buttons"><a class="btn" href="https://wa.me/919831987856" target="_blank">WhatsApp</a><a class="btn alt" href="https://www.facebook.com/moderncomputercentre" target="_blank">Facebook</a></div></div>
-<div class="map"><div><div style="font-size:34px">📍</div><b>Indian National Youth Computer (INYC)</b><p>INYC-এর Google Maps / Business Link</p><a class="btn blue" href="https://maps.app.goo.gl/k9cCDybenbmQnjvs5" target="_blank" rel="noopener">INYC Google Map-এ দেখুন ↗</a><p style="font-size:12px;margin-top:12px">প্রশিক্ষণ কেন্দ্র: Modern Computer Centre, Dhapdhapi Railway Ticket Counter, Chandakhali</p></div></div></div></div></section>
+<div class="map"><div><div style="font-size:34px">📍</div><b>Indian National Youth Computer (INYC)</b><p>INYC-এর Google Maps / Business Link</p><a class="btn blue" href="https://maps.app.goo.gl/k9cCDybenbmQnjvs5" target="_blank" rel="noopener">INYC Google Map-এ দেখুন ↗</a><p style="font-size:12px;margin-top:12px">প্রশিক্ষণ কেন্দ্র: Modern Computer Centre, Dhapdhapi Rail Gate, Chandakhali</p></div></div></div></div></section>
 </main>
 <footer><div class="wrap"><div class="foot"><div><img src="assets/inyc-logo.webp" alt="INYC"><h3>ভারতীয় জাতীয় যুব কম্পিউটার</h3><p>INDIAN NATIONAL YOUTH COMPUTER<br>শিক্ষা • দক্ষতা • ভবিষ্যৎ</p></div><div><h3>দ্রুত লিংক</h3><p><a href="#about">আমাদের সম্পর্কে</a></p><p><a href="#courses">কোর্সসমূহ</a></p><p><a href="#gallery">গ্যালারি</a></p></div><div><h3>আমাদের সঙ্গে যুক্ত থাকুন</h3><p><a href="https://wa.me/919831987856">WhatsApp Catalogue</a></p><p><a href="https://www.facebook.com/moderncomputercentre">Facebook Page</a></p><p><a href="https://sites.google.com/view/inycdpdp/bio">পুরোনো INYC Bio Page</a></p></div></div><div class="copyright">© <span id="year"></span> Indian National Youth Computer. All rights reserved. <span style="float:right">Designed for mobile & desktop</span></div></div></footer>
 <a class="float-wa" href="https://wa.me/919831987856" target="_blank" rel="noopener">✆ WhatsApp</a>
@@ -143,5 +295,34 @@ langBtn.addEventListener('click',()=>{lang=lang==='bn'?'en':'bn';document.docume
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mobileNav').classList.toggle('open'));
 document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobileNav').classList.remove('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
+
+// Highlight the navigation tab for the section currently in view.
+(function(){
+ const links=[...document.querySelectorAll('nav a[href^="#"],#mobileNav a[href^="#"]')];
+ const sections=['home','about','courses','gallery','contact']
+   .map(id=>document.getElementById(id)).filter(Boolean);
+ function setActive(id){
+   links.forEach(link=>{
+     const active=link.getAttribute('href')==='#'+id;
+     link.classList.toggle('is-active',active);
+     if(active) link.setAttribute('aria-current','page');
+     else link.removeAttribute('aria-current');
+   });
+ }
+ links.forEach(link=>link.addEventListener('click',()=>{
+   const id=link.getAttribute('href').slice(1);setActive(id);
+ }));
+ if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+     const visible=entries.filter(entry=>entry.isIntersecting)
+       .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+     if(visible[0]) setActive(visible[0].target.id);
+   },{rootMargin:'-22% 0px -58% 0px',threshold:[0,.15,.35,.6]});
+   sections.forEach(section=>observer.observe(section));
+ }
+ const initial=location.hash.slice(1);
+ setActive(sections.some(s=>s.id===initial)?initial:'home');
+})();
+
 </script>
 </body></html>
