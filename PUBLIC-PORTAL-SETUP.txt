@@ -1,0 +1,11 @@
+PUBLIC STUDENT VERIFICATION SETUP
+
+1. Upload public-student-verification.html alongside index.html.
+2. Deploy the included functions folder to Firebase Cloud Functions (Node.js 20, region asia-south1).
+3. Set environment variable ADMIN_UIDS to the comma-separated UID(s) of trusted admin users in Firebase Authentication.
+4. Deploy functions: firebase deploy --only functions.
+5. Firestore publicStudents rules must deny all client access; included firestore.rules does this.
+6. Admin form includes Publish Public Profile selector. Only approved records are copied to publicStudents.
+7. Replace REPLACE_WITH_ADMIN_UID in firestore.rules with the actual Admin Authentication UID, then deploy rules. The included rules restrict student records to that Admin UID.
+8. Public search sends the entered name to a callable function. The function returns only Student ID, photo and status; name is not returned to browser.
+9. Enable Firebase Storage for photo upload. Do not expose service-account private keys.

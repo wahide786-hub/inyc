@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08734d">
+<title>INYC | Student Management</title>
+<style>
+:root{--g:#08734d;--g2:#07583d;--ink:#18332a;--muted:#687a72;--line:#e2ece6;--bg:#f4f8f5;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.5}
+.top{background:linear-gradient(110deg,#064c37,#0b8b60);color:#fff;padding:17px 4%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:800}.brand small{display:block;font-size:12px;font-weight:500;opacity:.85}.top a{color:#fff;text-decoration:none;border:1px solid #ffffff65;border-radius:22px;padding:8px 14px}
+.wrap{width:min(1200px,94%);margin:26px auto}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}.heading h1{margin:0;font-size:clamp(24px,4vw,34px)}.muted{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 28px #143c2910}.stat{padding:18px}.stat span{display:block;color:var(--muted);font-size:13px}.stat b{font-size:28px;color:var(--g)}
+.panel{padding:20px;margin-bottom:18px}.panel h2{margin:0 0 15px;font-size:20px}.login{max-width:440px;margin:70px auto}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;font-weight:700;color:#40584e}.field input,.field select,.field textarea,.search{width:100%;padding:11px 12px;border:1px solid #d6e3db;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}.field textarea{min-height:76px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--g);color:#fff;font-weight:750;cursor:pointer}.btn.secondary{background:#eaf4ee;color:var(--g2)}.btn.danger{background:#fff0ef;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:13px}.toolbar .search{max-width:420px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:850px;background:#fff}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #edf2ee;font-size:13px}th{background:#f0f7f2;color:#315344;position:sticky;top:0}tr:last-child td{border-bottom:0}.pill{background:#e6f5ec;color:#08734d;border-radius:20px;padding:4px 9px;font-weight:700;font-size:11px}.status{margin:10px 0;padding:10px 12px;border-radius:10px;background:#edf7f0;color:#17613e;font-size:13px;display:none}.status.error{background:#fff0ef;color:#a11d16}.hidden{display:none!important}.empty{text-align:center;padding:28px;color:var(--muted)}.photo-preview{width:92px;height:92px;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#f1f5f2}.photo-cell{display:flex;align-items:center;gap:10px}.photo-cell img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid,.stats{grid-template-columns:1fr}.panel{padding:14px}.top{padding:14px 4%}}
+@media print{.top,.no-print,#admissionPanel,.stats{display:none!important}body{background:#fff}.panel{box-shadow:none;border:0}.tablewrap{overflow:visible}table{min-width:0}th,td{font-size:10px;padding:6px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">INYC Student Management<small>Indian National Youth Computer · Modern Computer Centre</small></div><a href="index.html">← Back to Website</a></header>
+<main class="wrap">
+  <section id="loginPanel" class="panel login">
+    <h1>Admin Login</h1><p class="muted">শুধুমাত্র অনুমোদিত Admin শিক্ষার্থীদের তথ্য পরিচালনা করতে পারবেন।</p>
+    <div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username" placeholder="Admin email"></div>
+    <div class="field" style="margin-top:12px"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div>
+    <div class="actions"><button class="btn" id="loginBtn">Login</button></div><div id="loginMsg" class="status"></div>
+  </section>
+
+  <section id="appPanel" class="hidden">
+    <div class="heading"><div><h1>Student Management Dashboard</h1><div class="muted">Admission, student records and search management</div></div><button class="btn secondary no-print" id="logoutBtn">Logout</button></div>
+    <div class="stats">
+      <div class="stat"><span>Total Students</span><b id="totalCount">0</b></div>
+      <div class="stat"><span>Courses</span><b id="courseCount">0</b></div>
+      <div class="stat"><span>Recently Added</span><b id="recentCount">0</b></div>
+    </div>
+    <section class="panel no-print" id="admissionPanel">
+      <h2 id="formTitle">New Student Admission</h2>
+      <form id="studentForm">
+        <div class="grid">
+          <div class="field"><label>Student Name *</label><input id="studentName" required maxlength="100"></div>
+          <div class="field"><label>Father / Guardian Name</label><input id="fatherName" maxlength="100"></div>
+          <div class="field"><label>Mobile Number *</label><input id="phone" required inputmode="tel" maxlength="20"></div>
+          <div class="field"><label>Student Photo</label><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"><span class="muted">JPG, PNG বা WebP · সর্বোচ্চ 5 MB</span><img id="photoPreview" class="photo-preview" alt="Student photo preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'%3E%3Crect width='92' height='92' rx='14' fill='%23edf3ef'/%3E%3Ccircle cx='46' cy='34' r='16' fill='%23a7b9ad'/%3E%3Cpath d='M17 85c3-18 14-27 29-27s26 9 29 27' fill='%23a7b9ad'/%3E%3C/svg%3E"></div>
+          <div class="field"><label>Date of Birth</label><input id="dob" type="date"></div>
+          <div class="field"><label>Gender</label><select id="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="field"><label>Course *</label><input id="course" required list="courseOptions" placeholder="Enter course name"><datalist id="courseOptions"><option>CITA</option><option>DITA</option><option>DIT</option><option>DTP</option><option>Tally with GST</option><option>Basic to Advanced Computer</option><option>Computer Hardware & Networking</option><option>Spoken English</option></datalist></div>
+          <div class="field"><label>Admission Date *</label><input id="admissionDate" type="date" required></div>
+          <div class="field"><label>Admission Fee (₹)</label><input id="admissionFee" type="number" min="0" step="1" value="0"></div>
+          <div class="field"><label>Total Course Fee (₹)</label><input id="totalFee" type="number" min="0" step="1" value="0"></div>
+          <div class="field"><label>Amount Paid (₹)</label><input id="paid" type="number" min="0" step="1" value="0"></div>
+          <div class="field"><label>Batch</label><input id="batch" maxlength="40" placeholder="e.g. B6N"></div>
+          <div class="field"><label>Student Status</label><select id="studentStatus"><option>Active</option><option>Completed</option><option>On Hold</option></select></div><div class="field"><label>Public Verification</label><select id="publishPublic"><option value="no">Private — Not Published</option><option value="yes">Publish Public Profile</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label>Address</label><textarea id="address" maxlength="500"></textarea></div>
+        </div>
+        <div class="actions"><button class="btn" id="saveBtn" type="submit">Save Admission</button><button class="btn secondary" type="button" id="resetBtn">Clear Form</button></div>
+      </form><div id="appMsg" class="status"></div>
+    </section>
+    <section class="panel">
+      <div class="toolbar"><div><h2 style="margin:0">Student Records</h2><div class="muted">Search by name, Student ID, mobile, course or batch</div></div><input id="search" class="search no-print" placeholder="Search student records..."><button class="btn secondary no-print" id="printBtn">Print Records</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Photo</th><th>Student ID</th><th>Name</th><th>Mobile</th><th>Course</th><th>Admission Date</th><th>Paid / Total</th><th>Status</th><th class="no-print">Actions</th></tr></thead><tbody id="records"><tr><td colspan="9" class="empty">Loading records...</td></tr></tbody></table></div>
+    </section>
+  </section>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBwo2G1cGXP-CXwGfuCe49mTegpHAh-Z1c",
+  authDomain: "inyc-student-management.firebaseapp.com",
+  projectId: "inyc-student-management",
+  storageBucket: "inyc-student-management.firebasestorage.app",
+  messagingSenderId: "22596080075",
+  appId: "1:22596080075:web:250d0e65e2819ca564e64e",
+  measurementId: "G-RGJW29PX3J"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app), storage=getStorage(app), functions=getFunctions(app,"asia-south1");
+const publishStudentCall=httpsCallable(functions,"publishStudent"), unpublishStudentCall=httpsCallable(functions,"unpublishStudent");
+const $=id=>document.getElementById(id);
+let students=[], editingId=null;
+function message(id,text,error=false){const el=$(id);el.textContent=text;el.style.display='block';el.classList.toggle('error',error);}
+function val(id){return $(id).value.trim();}
+function resetForm(){editingId=null;$("studentForm").reset();$("photoFile").value="";$("admissionDate").value=new Date().toISOString().slice(0,10);$("admissionFee").value=0;$("totalFee").value=0;$("paid").value=0;$("formTitle").textContent="New Student Admission";$("saveBtn").textContent="Save Admission";}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadStudents(){const snap=await getDocs(query(collection(db,"students"),orderBy("createdAt","desc")));students=snap.docs.map(d=>({id:d.id,...d.data()}));render();}
+function render(){
+ $("totalCount").textContent=students.length;
+ $("courseCount").textContent=new Set(students.map(s=>s.course).filter(Boolean)).size;
+ const cutoff=new Date();cutoff.setDate(cutoff.getDate()-30);
+ $("recentCount").textContent=students.filter(s=>(s.createdAt?.toDate?.()||new Date(0))>=cutoff).length;
+ const q=val("search").toLowerCase();
+ const rows=students.filter(s=>[s.studentId,s.name,s.phone,s.course,s.batch].some(x=>String(x||"").toLowerCase().includes(q)));
+ $("records").innerHTML=rows.length?rows.map(s=>`<tr><td>${s.photoURL?`<img src="${safe(s.photoURL)}" alt="Student photo" style="width:42px;height:42px;object-fit:cover;border-radius:50%">`:"—"}</td><td><b>${safe(s.studentId)}</b></td><td>${safe(s.name)}</td><td>${safe(s.phone)}</td><td>${safe(s.course)}</td><td>${safe(s.admissionDate)}</td><td>₹${safe(s.paid||0)} / ₹${safe(s.totalFee||0)}</td><td><span class="pill">${safe(s.status)}</span></td><td class="no-print"><button class="btn secondary" data-edit="${safe(s.id)}">Edit</button> <button class="btn danger" data-delete="${safe(s.id)}">Delete</button></td></tr>`).join(""):`<tr><td colspan="9" class="empty">No student records found.</td></tr>`;
+}
+$("loginBtn").addEventListener("click",async()=>{try{await signInWithEmailAndPassword(auth,val("email"),$("password").value);message("loginMsg","Login successful.");}catch(e){message("loginMsg",e.message,true);}});
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+onAuthStateChanged(auth,async user=>{if(user){$("loginPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");try{await loadStudents();}catch(e){message("appMsg","Database error: "+e.message,true);}}else{$("appPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");}});
+
+$("photoFile").addEventListener("change",()=>{
+ const file=$("photoFile").files?.[0];
+ if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){message("appMsg","Please select a JPG, PNG or WebP image up to 5 MB.",true);$("photoFile").value="";return;}
+ $("photoPreview").src=URL.createObjectURL(file);
+});
+async function uploadStudentPhoto(file, studentId){
+ if(!file)return null;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("Photo must be JPG, PNG or WebP and no larger than 5 MB.");
+ const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+ const path=`student-photos/${studentId}.${ext}`;
+ const target=storageRef(storage,path);
+ await uploadBytes(target,file,{contentType:file.type});
+ return await getDownloadURL(target);
+}
+$("studentForm").addEventListener("submit",async e=>{
+ e.preventDefault();const data={name:val("studentName"),fatherName:val("fatherName"),phone:val("phone"),dob:val("dob"),gender:val("gender"),course:val("course"),admissionDate:val("admissionDate"),admissionFee:Number(val("admissionFee")||0),totalFee:Number(val("totalFee")||0),paid:Number(val("paid")||0),batch:val("batch"),status:val("studentStatus"),publishPublic:val("publishPublic")==="yes",address:val("address"),updatedAt:serverTimestamp()};
+ if(data.paid>data.totalFee){message("appMsg","Paid amount cannot be greater than total course fee.",true);return;}
+ $("saveBtn").disabled=true;
+ try{
+  const selectedPhoto=$("photoFile").files?.[0]||null;
+  if(editingId){
+    const current=students.find(x=>x.id===editingId);
+    if(selectedPhoto){data.photoURL=await uploadStudentPhoto(selectedPhoto,current.studentId);}
+    else if(current?.photoURL){data.photoURL=current.photoURL;}
+    await updateDoc(doc(db,"students",editingId),data);message("appMsg","Student record updated successfully.");
+  } else {
+    data.studentId="INYC-"+new Date().getFullYear()+"-"+Date.now().toString().slice(-7);
+    if(selectedPhoto)data.photoURL=await uploadStudentPhoto(selectedPhoto,data.studentId);
+    data.createdAt=serverTimestamp();await addDoc(collection(db,"students"),data);message("appMsg","Admission saved successfully. Student ID: "+data.studentId);
+  }
+  resetForm();$("photoPreview").src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'%3E%3Crect width='92' height='92' rx='14' fill='%23edf3ef'/%3E%3Ccircle cx='46' cy='34' r='16' fill='%23a7b9ad'/%3E%3Cpath d='M17 85c3-18 14-27 29-27s26 9 29 27' fill='%23a7b9ad'/%3E%3C/svg%3E";await loadStudents();
+ }catch(e){message("appMsg","Could not save record: "+e.message,true);}finally{$("saveBtn").disabled=false;}
+});
+$("records").addEventListener("click",async e=>{
+ const edit=e.target.closest("[data-edit]")?.dataset.edit, del=e.target.closest("[data-delete]")?.dataset.delete;
+ if(edit){const s=students.find(x=>x.id===edit);if(!s)return;editingId=edit;for(const [k,id] of Object.entries({name:"studentName",fatherName:"fatherName",phone:"phone",dob:"dob",gender:"gender",course:"course",admissionDate:"admissionDate",admissionFee:"admissionFee",totalFee:"totalFee",paid:"paid",batch:"batch",status:"studentStatus",publishPublic:"publishPublic",address:"address"}))$(id).value=s[k]??"";$("photoFile").value="";$("photoPreview").src=s.photoURL||$("photoPreview").src;$("publishPublic").value=s.publishPublic?"yes":"no";$("formTitle").textContent="Edit Student: "+s.studentId;$("saveBtn").textContent="Update Student";$("admissionPanel").scrollIntoView({behavior:"smooth"});}
+ if(del){const s=students.find(x=>x.id===del);if(confirm(`Delete student ${s?.studentId||""}? This cannot be undone.`)){try{await unpublishStudentCall({studentDocId:del});await deleteDoc(doc(db,"students",del));await loadStudents();message("appMsg","Student record deleted.");}catch(e){message("appMsg",e.message,true);}}}
+});
+$("search").addEventListener("input",render);$("resetBtn").addEventListener("click",resetForm);$("printBtn").addEventListener("click",()=>window.print());resetForm();
+</script>
+</body></html>
